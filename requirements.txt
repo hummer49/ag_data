@@ -1,0 +1,9 @@
+# Database Connector
+psycopg2-binary
+
+# Data manipulation
+pandas
+
+# Configuration file parsing
+python-dotenv  # Useful for handling environment variables/secrets
+configparser   # Useful for reading .ini files

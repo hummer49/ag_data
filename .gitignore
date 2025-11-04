@@ -1,0 +1,36 @@
+gemini_context.txt
+# --- General Python Files ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv
+venv/
+env/
+pip-log.txt
+dist/
+build/
+*.egg-info/
+/htmlcov/
+
+# --- IDE Files (VS Code) ---
+.vscode/
+
+# --- Operating System Files (Windows/Linux/WSL) ---
+.DS_Store
+Thumbs.db
+
+# --- Project-Specific Data & Output ---
+# Ignore the large raw data files
+raw_data/
+
+# Ignore the processed/staged data (this data should be reproducible from code)
+processed_data/
+
+# Ignore any output logs
+*.log
+
+# --- Sensitive Configuration ---
+# DO NOT track database credentials or sensitive config
+config/secrets.ini
+*.env
