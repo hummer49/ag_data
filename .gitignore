@@ -1,4 +1,6 @@
 gemini_context.txt
+*.ipynb
+**/*.ipynb
 # --- General Python Files ---
 __pycache__/
 *.pyc

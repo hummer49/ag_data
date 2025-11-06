@@ -1,0 +1,90 @@
+database: AG_DATA
+tables:
+  - table_name: paises
+    schema_version: 1.0
+    nores: >
+      tbd
+    columns:
+      - name: country_id
+        data_type: UUID
+        constraint: NOT NULL
+        default: uuid_generate_v4()
+        is_primary_key: true
+      - name: country_name_es
+        data_type: VARCHAR(50)
+        constraint: NOT NULL
+      - name: country_name_en
+        data_type: VARCHAR(50)
+        constraint: ""
+      - name: flag_code
+        data_type: VARCHAR(50)
+        constraint: ""
+      - name: continent
+        data_type: VARCHAR(50)
+        constraint: ""
+      - name: capital
+        data_type: VARCHAR(50)
+        constraint: ""
+  - table_name: senacsa_exportaciones_volumen
+    schema_version: 1.0
+    notes: >
+      tbd
+    columns:
+      - name: concepto
+        data_type: VARCHAR(50)
+        constraint: NOT NULL
+        is_primary_key: true
+      - name: fecha_cierre
+        data_type: DATE
+        constraints: NOT NULL
+        is_primary_key: true
+      - name: peso_neto_kg_acum
+        data_type: NUMERIC(15,2)
+        constraint: ""
+      - name: valor_fob_usd_acum
+        data_type: NUMERIC(15,2)
+        constraint: ""
+      # audit
+      - name: created_at
+        data_type: TIMESTAMP WITHOUT TIME ZONE
+        constraints: NOT NULL
+        default: NOW()
+        is_audit_field: true
+      - name: created_by
+        data_type: VARCHAR(50)
+        constraints: NOT NULL
+        is_audit_field: true
+
+  - table_name: senacsa_exportaciones_destinos
+    schema_version: 1.0
+    notes: >
+      tbd
+    columns:
+      - name: country_id
+        data_type: VARCHAR(50)
+        constraint: NOT NULL
+        is_primary_key: true
+      - name: concepto
+        data_type: VARCHAR(50)
+        constraint: NOT NULL
+        is_primary_key: true
+      - name: fecha_cierre
+        data_type: DATE
+        constraints: NOT NULL
+        is_primary_key: true
+      - name: peso_neto_kg_acum
+        data_type: NUMERIC(15,2)
+        constraint: ""
+      - name: valor_fob_usd_acum
+        data_type: NUMERIC(15,2)
+        constraint: ""
+      # audit
+      - name: created_at
+        data_type: TIMESTAMP WITHOUT TIME ZONE
+        constraints: NOT NULL
+        default: NOW()
+        is_audit_field: true
+      - name: created_by
+        data_type: VARCHAR(50)
+        constraints: NOT NULL
+        is_audit_field: true
